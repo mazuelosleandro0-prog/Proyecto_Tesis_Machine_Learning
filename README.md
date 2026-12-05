@@ -42,15 +42,19 @@ El notebook sigue esta secuencia:
 
 En los datos de entrenamiento, la demanda tiene un promedio de 5838 panes por día y una variabilidad global baja (coeficiente de variación de 8,02 %). Las ventas son mayores los lunes y sábados, y menores los martes y miércoles, con un aumento entre junio y agosto y descensos en enero y febrero. Se identificaron 8 observaciones extremas (1,48 %), cinco de ellas en feriados, que se conservaron por ser picos reales de la demanda.
 
+![Análisis exploratorio de la demanda](images/01_analisis_exploratorio_demanda.png)
 
 ### Variables del calendario
 
 Las ventas promedio son más altas en invierno (6162 frente a 5706 panes), en temporada escolar (5941 frente a 5626), en feriados (6620 frente a 5825) y, sobre todo, en feriados largos (7198 frente a 6157).
 
+![Ventas promedio según las condiciones del calendario](images/02_variables_calendario.png)
+
 ### Correlación con las ventas
 
 El rezago de seis días de operación (`lag_6`) tiene la correlación más alta con las ventas (0,82). Como la panadería opera de lunes a sábado, equivale a la misma jornada de la semana anterior, por lo que se eligió como modelo ingenuo de referencia.
 
+![Correlación de las variables con las ventas](images/03_correlacion_con_ventas.png)
 
 ### Comparación de modelos
 
@@ -67,7 +71,7 @@ La optimización redujo el MAPE de validación cruzada en los seis modelos:
 
 La regresión lineal con regularización fue la de menor MAPE (3,05 %), apenas por debajo de XGBoost (3,06 %). Solo el Decision Tree no logró superar al *Baseline* (3,69 %).
 
-
+![MAPE de los modelos optimizados y del Baseline](images/04_comparacion_mape_modelos.png)
 
 ### Modelo seleccionado
 
@@ -87,6 +91,14 @@ En el conjunto de prueba, el modelo obtuvo:
 | R² | 0,87 |
 
 Frente al *Baseline* (MAPE de 3,34 % en prueba), la mejora relativa fue de **32,40 %**, con un intervalo de confianza del 95 % de 21,29 % a 43,32 % obtenido mediante *bootstrap* pareado con 10 000 remuestreos. El intervalo no incluye el cero, por lo que la ventaja del modelo es estadísticamente consistente.
+
+![Distribución bootstrap de la mejora del MAPE frente al Baseline](images/06_bootstrap_mejora_mape.png)
+
+## Alcance y limitaciones
+
+- La demanda se aproxima con las ventas diarias registradas.
+- El conjunto de prueba (135 registros posteriores al 1 de octubre de 2025) no incluye la temporada de invierno. El invierno sí está representado en el entrenamiento y en la validación cruzada.
+- Los resultados corresponden a este negocio y a este periodo, y no deben asumirse para otras panaderías.
 
 ## Autores
 
