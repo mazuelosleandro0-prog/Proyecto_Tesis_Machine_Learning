@@ -94,11 +94,6 @@ Frente al *Baseline* (MAPE de 3,34 % en prueba), la mejora relativa fue de **32,
 
 ![Distribución bootstrap de la mejora del MAPE frente al Baseline](images/06_bootstrap_mejora_mape.png)
 
-## Alcance y limitaciones
-
-- La demanda se aproxima con las ventas diarias registradas.
-- El conjunto de prueba (135 registros posteriores al 1 de octubre de 2025) no incluye la temporada de invierno. El invierno sí está representado en el entrenamiento y en la validación cruzada.
-- Los resultados corresponden a este negocio y a este periodo, y no deben asumirse para otras panaderías.
 
 ## Autores
 
